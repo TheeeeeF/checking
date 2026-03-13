@@ -1,0 +1,464 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    background-color: #fff; /* Background for the main invitation */
+}
+
+#splash-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('bg.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 1.2s ease-in-out, visibility 1.2s;
+}
+
+/* The class that hides the splash page */
+#splash-page.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.invited-header {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 3.5rem;
+    color: #f3ee97;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 380px; 
+    height: 280px;
+    perspective: 1500px;
+    cursor: pointer;
+}
+
+.envelope-base {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2; 
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    z-index: 10; 
+    transform-origin: top;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.envelope-base img, .envelope-flap img {
+    width: 100%;
+    display: block;
+}
+
+.open-text {
+    position: absolute;
+    bottom: 47px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #aa8844;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    z-index: 20; 
+    transition: opacity 0.3s;
+}
+
+/* OPENED STATE: Applied via JS */
+.is-open .envelope-flap {
+    transform: rotateX(155deg);
+}
+
+.is-open .open-text {
+    opacity: 0;
+}
+
+/* ... Keep your Reset and Splash-page code the same ... */
+
+#main-invitation {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    background: #fff;
+    /* REMOVED GAP: ensures images touch like a single letter */
+}
+
+.invitation-container {
+    position: relative;
+    max-width: 500px; 
+    width: 100%;
+    line-height: 0; /* REMOVED SEPARATION: kills the tiny white gap between images */
+}
+
+.invitation-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Removed box-shadow here to make the transition between pages invisible */
+}
+
+.image-overlay {
+    position: absolute;
+    top: 49%; /* Your manual tweak preserved */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+    line-height: normal; /* Resets the line-height for the text */
+}
+
+.occasion {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: #977736;
+    letter-spacing: 8px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.name {
+    /* RESTORED FONT: Back to the elegant script */
+    font-family: 'Pinyon Script', cursive;
+    font-size: 3rem;
+    color: #333;
+    margin-top: -10px;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+}
+
+/* ... Keep all your previous CSS the same ... */
+
+.letter-content {
+    position: absolute;
+    top: 17%; /* TWEAK THIS: Change to move the text up or down on 2.png */
+    left: 54%; /* TWEAK THIS: Change to move the text left or right */
+    transform: translate(-50%, -50%);
+    width: 77%; /* Adjusts the width of the paragraph text */
+    text-align: center;
+}
+
+.invite-text {
+    font-family: 'Playfair Display', serif; /* Keeps it professional and elegant */
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    border-bottom: 1px;
+    color: #aa8844;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 1px rgb(253, 253, 253);
+}
+
+.bottom-countdown-wrapper {
+    position: absolute;
+    bottom: 25px; /* MANUALLY TWEAK THIS: Controls the distance from the bottom edge */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    line-height: normal;
+}
+
+/* NEW: Date Built from Scratch Styles */
+.date-from-scratch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.date-top-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #aa8844;
+    border-bottom: 1px solid #aa8844;
+    padding: 10px 0;
+}
+
+.day-name, .year-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem;
+    color: #888;
+    letter-spacing: 3px;
+}
+
+.day-number {
+    font-family: 'Pinyon Script', cursive; /* Restored elegant script for the number */
+    font-size: 3rem;
+    color: #aa8844;
+    line-height: 1;
+}
+
+.date-bottom-row .month-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: #444;
+    letter-spacing: 5px;
+    margin-top: 9px;
+    display: block;
+}
+
+/* NEW: Larger, Coded Boxed Timer */
+#countdown-boxed {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.time-box-styled {
+    border: 1.5px solid #aa8844;
+    border-radius: 12px;
+    background-color: #fcf9f2;
+    padding: 12px 5px;
+    /* LARGER MIN-WIDTH: Solves the squished problem */
+    min-width: 85px; 
+    text-align: center;
+}
+
+.time-box-styled span {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem; /* Slightly larger numbers to fill the boxes */
+    color: #aa8844;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.time-box-styled p {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+/* Styling for the 3rd page content */
+.page-3-content {
+    position: absolute;
+    top: 227%; /* TWEAK THIS: Change to move content up or down on 3.png */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    text-align: center;
+    line-height: normal;
+}
+
+/* Ensures no gaps between page 2 and page 3 */
+.invitation-container {
+    line-height: 0; 
+    display: block;
+}
+
+
+.circle-icon {
+    width: 75px;
+    height: 75px;
+    background-color: #fcf9f2; /* Matches your countdown boxes */
+    border: 1.5px solid #aa8844;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #aa8844;
+    margin: 0 auto 12px auto;
+    transition: all 0.3s ease;
+}
+
+.map-button:hover .circle-icon {
+    background-color: #aa8844;
+    color: #fff;
+    transform: scale(1.05); /* Subtle pop when hovered */
+}
+
+.venue-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: #aa8844;
+    letter-spacing: 3px;
+    font-weight: bold;
+    /* FIX: Force space between the hotel name and the dress code */
+    margin-bottom: 10px;
+    display: block; 
+}
+
+.dress-code-wrapper {
+    margin-top: 170px; /* Space between venue name and dress code */
+}
+
+.dress-code {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: #aa8844;
+    letter-spacing: 2px;
+    text-transform: uppercase; /* Makes it look like a formal instruction */
+    font-weight: bold;
+}
+
+/* Styling for the 4th page content */
+.page-4-content {
+    position: absolute;
+    top: 50%; /* TWEAK THIS: Change to move content up or down on 4.png */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50%;
+    text-align: center;
+    line-height: 1.6; /* Keeps text clear and separated */
+}
+
+/* Ensure images don't have gaps */
+.invitation-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.page-4-content {
+    position: absolute;
+    top: 26%; /* MANUALLY TWEAK: Move this up to make room for Candles/Bills */
+    left: 24%;
+    transform: translate(-50%, -50%);
+    width: 51%;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: #aa8844;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #aa8844;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.names-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    
+    /* 1. SMALLER WIDTH: This is the main way to pull columns inward */
+    width: 53%; 
+    margin: 10px auto 0 auto; /* 'auto' centers the smaller grid */
+    
+    /* 2. GAP: The second number (2px) is the horizontal space between columns */
+    gap: 8px 2px; 
+}
+
+.names-grid span {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem; 
+    color: #444;
+    line-height: 1.2;
+    
+    /* 3. ALIGNMENT: Keeping text centered within its narrow column */
+    text-align: center; 
+}
+
+/* Page 5 Styling */
+.page-5-content {
+    position: absolute;
+    top: 55%; /* Adjust this to move the text/button up or down on 5.png */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 58%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* This centers everything horizontally */
+    justify-content: center;
+    text-align: center;
+}
+
+
+.rsvp-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+}
+
+.rsvp-button {
+    display: inline-block;
+    padding: 12px 20px; /* Reduced side padding slightly */
+    
+    /* NEW: This allows the text to wrap */
+    white-space: normal; 
+    max-width: 150px;    /* Limits the width to force the 'ATTENDANCE' to the next line */
+    line-height: 1.2;    /* Keeps the two lines close together */
+    
+    background-color: #aa8844;
+    color: #fcf9f2;
+    border: 1.5px solid #aa8844;
+    border-radius: 20px; /* Adjusted radius for a balanced look */
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-align: center;
+}
+
+/* Hover Effect */
+.rsvp-button:hover {
+    background-color: #fcf9f2;
+    color: #aa8844;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(170, 136, 68, 0.2);
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media screen and (max-width: 480px) {
+    
+    /* 1. Fix the Countdown Boxes */
+    .time-box-styled {
+        min-width: 65px; /* Shorter boxes for narrow screens */
+        padding: 8px 2px;
+    }
+    
+    .time-box-styled span {
+        font-size: 1.5rem; /* Smaller numbers */
+    }
+
+    /* 2. Fix the 18 Tulips Grid */
+    .names-grid {
+        grid-template-columns: repeat(2, 1fr); /* Switch to 2 columns so names aren't squished */
+        width: 90%;
+        gap: 5px;
+    }
+
+    .names-grid span {
+        font-size: 0.65rem; /* Slightly smaller text */
+    }
+
+    /* 3. Adjust General Text Size */
+    .invite-text, .rsvp-text {
+        font-size: 0.85rem;
+        width: 90%;
+    }
+
+    .venue-label, .dress-code {
+        font-size: 0.8rem;
+    }
+}
